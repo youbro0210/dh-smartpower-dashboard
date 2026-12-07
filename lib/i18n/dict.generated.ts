@@ -1203,4 +1203,10 @@ export const ENTRIES: [string, string, string][] = [
   ["{0} · 설비별", "{0} · per unit", "{0} · 設備別"],
   ["미조치 {0}건", "{0} unresolved", "未対応 {0}件"],
   ["연결 정보", "Connection", "接続情報"],
+  ["설비 {0}대 중 성공 {1}대{2}", "{1} of {0} units succeeded{2}", "設備{0}台中 成功{1}台{2}"],
+  [" · 실패 {0}대", " · {0} failed", " · 失敗{0}台"],
+  ["설비별 결과", "Result by unit", "設備別結果"],
+  ["응답 값", "Response values", "応答値"],
+  ["실패 사유", "Failure reason", "失敗理由"],
+  ["실패 설비: {0}", "Failed units: {0}", "失敗設備: {0}"],
 ];

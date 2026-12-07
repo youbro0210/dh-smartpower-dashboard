@@ -930,6 +930,22 @@ class Collector:
         ok = payload.get("ok", True)
         self.stats["messages"] += 1
 
+        # 여러 설비에 보낸 명령은 result 가 설비별 목록으로 옵니다(헤디 2026-12 변경).
+        #   [{"ok": true, "deviceId": "MOD-1", ...}, {"ok": false, "deviceId": "MOD-2", "error": "..."}]
+        # 한 대라도 성공하면 응답 완료로 두고, 실패한 설비는 사유와 함께 error 에 적습니다.
+        items = payload.get("result") if isinstance(payload.get("result"), list) else None
+        item_error = None
+        if items is not None:
+            per = [i for i in items if isinstance(i, dict)]
+            failed = [i for i in per if i.get("ok") is False]
+            if per and len(failed) == len(per):
+                ok = False
+            if failed:
+                item_error = "실패 설비: " + ", ".join(
+                    f"{i.get('deviceId', '?')}({i['error']})" if i.get("error") else str(i.get("deviceId", "?"))
+                    for i in failed
+                )
+
         if cmd_id is None:
             self.write_ingest(topic, src_type, src_id, "cmd/ack", payload, "warn",
                               "cmdId 가 없어 어느 명령의 응답인지 알 수 없습니다.")
@@ -944,8 +960,8 @@ class Collector:
                  WHERE id = %s AND status IN ('pending','sent','timeout')
              RETURNING command, params, device_id, target_id, target_type
                 """,
-                ("acked" if ok else "failed", Json(payload), ok,
-                 str(payload.get("error") or "장치가 실패로 응답했습니다."), int(cmd_id)),
+                ("acked" if ok else "failed", Json(payload), ok and not item_error,
+                 str(item_error or payload.get("error") or "장치가 실패로 응답했습니다."), int(cmd_id)),
             )
             row = cur.fetchone()
             matched = cur.rowcount
@@ -959,6 +975,25 @@ class Collector:
                     cur.execute(
                         "UPDATE devices SET interval_sec = %s WHERE device_id = %s",
                         (seconds, target),
+                    )
+
+        # 설비별 목록 응답의 구성값은 성공한 설비마다 적어 둡니다.
+        if row and row["command"] == "set_config" and items is not None:
+            for i in items:
+                if not isinstance(i, dict) or i.get("ok") is False or not i.get("deviceId"):
+                    continue
+                values = {k: v for k, v in i.items() if k not in ("ok", "deviceId", "error")}
+                if not values:
+                    continue
+                with self.conn.cursor() as cur:
+                    cur.execute(
+                        """
+                        UPDATE devices
+                           SET sensor_config = COALESCE(sensor_config, '{}'::jsonb) || %s::jsonb,
+                               sensor_config_at = now()
+                         WHERE device_id = %s
+                        """,
+                        (json.dumps(values), str(i["deviceId"])),
                     )
 
         # 센서 구성값 응답은 설비에 적어 둡니다. 조회(get)와 변경 모두 result 에 현재값이 옵니다.

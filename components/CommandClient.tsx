@@ -65,10 +65,57 @@ function resultText(ack: unknown): string | null {
   const result = (ack as Record<string, unknown>).result;
   if (result === undefined || result === null) return null;
   if (typeof result !== "object") return `응답 ${String(result)}`;
+  // 여러 설비에 보낸 명령: 설비별 성공·실패
+  if (Array.isArray(result)) {
+    const list = result.filter((r): r is Record<string, unknown> => !!r && typeof r === "object");
+    const okCount = list.filter((r) => r.ok !== false).length;
+    return `설비 ${list.length}대 중 성공 ${okCount}대${okCount < list.length ? ` · 실패 ${list.length - okCount}대` : ""}`;
+  }
   const parts = Object.entries(result as Record<string, unknown>).map(
     ([k, v]) => `${k}=${typeof v === "object" ? JSON.stringify(v) : String(v)}`
   );
   return parts.length ? `응답 ${parts.join(", ")}` : null;
+}
+
+/** 설비별 결과 표: 설비 · 결과 · 응답 값 · 실패 사유 */
+function ItemResults({ items }: { items: unknown[] }) {
+  const list = items.filter((r): r is Record<string, unknown> => !!r && typeof r === "object");
+  return (
+    <table className="fixed fit sub-table">
+      <colgroup>
+        <col style={{ width: 120 }} />
+        <col style={{ width: 70 }} />
+        <col style={{ width: 280 }} />
+        <col style={{ width: 220 }} />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>설비</th>
+          <th>결과</th>
+          <th>응답 값</th>
+          <th>실패 사유</th>
+        </tr>
+      </thead>
+      <tbody>
+        {list.map((r, i) => {
+          const values = Object.entries(r)
+            .filter(([k]) => !["ok", "deviceId", "error"].includes(k))
+            .map(([k, v]) => `${k}=${typeof v === "object" ? JSON.stringify(v) : String(v)}`)
+            .join(", ");
+          return (
+            <tr key={i}>
+              <td><b>{String(r.deviceId ?? "-")}</b></td>
+              <td className="center" style={{ color: r.ok === false ? "var(--danger)" : "var(--normal)", fontWeight: 600 }}>
+                {r.ok === false ? "실패" : "성공"}
+              </td>
+              <td className="ellipsis" title={values}>{values || "-"}</td>
+              <td className="ellipsis" style={{ color: r.error ? "var(--danger)" : undefined }}>{r.error ? String(r.error) : "-"}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
 }
 
 /** 수집기가 실제로 내보내는 명령 본문과 같은 모양 */
@@ -430,6 +477,12 @@ export default function CommandClient() {
                     <td colSpan={8}>
                       <div className="spark-title">보낸 명령</div>
                       <pre className="codeblock">{JSON.stringify(sentBody(row), null, 2)}</pre>
+                      {Array.isArray((row.ack as { result?: unknown } | null)?.result) && (
+                        <>
+                          <div className="spark-title" style={{ marginTop: 8 }}>설비별 결과</div>
+                          <ItemResults items={(row.ack as { result: unknown[] }).result} />
+                        </>
+                      )}
                       <div className="spark-title" style={{ marginTop: 8 }}>장치 응답</div>
                       <pre className="codeblock">{row.ack ? JSON.stringify(row.ack, null, 2) : "-"}</pre>
                     </td>

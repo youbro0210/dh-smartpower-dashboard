@@ -40,7 +40,12 @@ export async function GET() {
               d.site_id, s.name AS site_name, s.region, d.model, d.place, d.temp_limit,
               (SELECT max(k.acked_at) FROM device_commands k
                 WHERE k.command = 'led_clear' AND k.status = 'acked'
-                  AND (k.device_id = d.device_id OR (k.target_type = 'module' AND k.target_id = d.device_id))
+                  AND (k.device_id = d.device_id
+                       OR (k.target_type = 'module' AND k.target_id = d.device_id)
+                       -- 브릿지 전체에 보낸 해제는 설비별 결과에서 이 설비가 성공했을 때만
+                       OR (k.device_id IS NULL AND jsonb_typeof(k.ack->'result') = 'array'
+                           AND EXISTS (SELECT 1 FROM jsonb_array_elements(k.ack->'result') e
+                                        WHERE e->>'deviceId' = d.device_id AND COALESCE(e->>'ok', 'true') <> 'false')))
               ) AS led_cleared_at,
               -- 실제로 값을 한 번이라도 보낸 장비인지 (수신 기록 기준)
               (d.last_seen_at IS NOT NULL
