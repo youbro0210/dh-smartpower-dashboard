@@ -288,6 +288,19 @@ class Collector:
         self.load_devices()
         self.load_broker()
 
+    def reconnect(self) -> None:
+        """DB 연결이 끊겼으면 새로 맺습니다. (DB 재시작·유휴 연결 정리 대비)"""
+        try:
+            self.conn.close()
+        except Exception:  # 이미 닫힌 연결
+            pass
+        self.conn = psycopg.connect(DATABASE_URL, autocommit=True, row_factory=dict_row)
+        log.warning("DB 연결을 다시 맺었습니다.")
+
+    def ensure_conn(self) -> None:
+        if self.conn.closed or self.conn.broken:
+            self.reconnect()
+
     # ---- 설정 ----
 
     def load_broker(self) -> bool:
@@ -1190,6 +1203,7 @@ def main() -> None:
 
         try:
             with collector.lock:
+                collector.ensure_conn()
                 if kind == "tele":
                     collector.handle_tele(msg.topic, src_type, src_id, payload)
                 elif kind == "stat":
@@ -1267,6 +1281,7 @@ def main() -> None:
             tick += 1
             try:
                 with collector.lock:
+                    collector.ensure_conn()
                     collector.expire_commands()
                     if tick % 6 == 0:
                         collector.reload_thresholds()
@@ -1279,6 +1294,11 @@ def main() -> None:
                     publish_commands(None)
             except psycopg.Error as err:
                 log.error("주기 작업 실패: %s", err)
+                try:
+                    with collector.lock:
+                        collector.ensure_conn()
+                except psycopg.Error as err2:
+                    log.error("DB 재연결 실패: %s", err2)
 
     threading.Thread(target=listen_db, daemon=True).start()
     threading.Thread(target=dispatch_commands, daemon=True).start()
