@@ -109,8 +109,14 @@ export default function TrendPage() {
                       <Sparkline trend={d.trend} height={36} />
                     </td>
                     <td className="num t-stat" data-label="현재">
-                      {current.toFixed(1)}
-                      <span style={{ color: "var(--faint)", fontSize: 12 }}> {unit}</span>
+                      {current == null ? (
+                        "-"
+                      ) : (
+                        <>
+                          {current.toFixed(1)}
+                          <span style={{ color: "var(--faint)", fontSize: 12 }}> {unit}</span>
+                        </>
+                      )}
                     </td>
                     <td className="num t-stat" data-label="최저">{s ? s.min.toFixed(1) : "-"}</td>
                     <td className="num t-stat" data-label="평균">{s ? s.avg.toFixed(1) : "-"}</td>
