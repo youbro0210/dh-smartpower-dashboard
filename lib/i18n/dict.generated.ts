@@ -1345,4 +1345,5 @@ export const ENTRIES: [string, string, string][] = [
   ["{0}년대", "{0}s", "{0}年代"],
   ["지금은 답변을 만들 수 없습니다. 잠시 후 다시 물어보세요.", "I can't answer right now. Please ask again in a moment.", "現在、回答を作成できません。しばらくしてからもう一度お尋ねください。"],
   ["관제 자료를 조회했습니다.", "Checked the monitoring data.", "監視データを照会しました。"],
+  ["변압기 상태·알람을 물어보세요", "Ask about transformer status and alarms", "変圧器の状態・アラームについて質問できます"],
 ];

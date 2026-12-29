@@ -115,8 +115,7 @@ export default function Chatbot() {
   return (
     <div className="chat-page dchat">
       <Script src="/won/won.js?v=20261229" strategy="afterInteractive" />
-      <div className="chat-head">
-        <h2>원이 · 변압기 관제 도우미</h2>
+      <div className="chat-head chat-head-slim">
         <button disabled={!messages.length || busy} onClick={() => setMessages([])}>
           대화 초기화
         </button>

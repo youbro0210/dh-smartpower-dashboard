@@ -290,29 +290,7 @@ export default function GroupDashboard({ scope }: { scope: Scope }) {
 
   return (
     <div className="gd">
-      <div className="gd-heading">
-        <div>
-          <h1>{title}</h1>
-          <p>
-            {scope === "local"
-              ? [unassigned ? group?.name : group?.companyName, unassigned ? null : group?.region, "변압기 상태, 알람 제어와 이력을 한 화면에서 확인합니다."]
-                  .filter(Boolean)
-                  .join(" · ")
-              : "권역과 사업장별 변압기 상태와 알람을 한 화면에서 확인합니다."}
-          </p>
-        </div>
-        <div className="gd-actions">
-          <button className={scope === "local" ? "active" : ""} onClick={() => router.push("/")}>
-            사업장 관제
-          </button>
-          {staff && (
-            <button className={scope === "national" ? "active" : ""} onClick={() => router.push("/national")}>
-              전국 통합
-            </button>
-          )}
-          <button onClick={fullscreen}>전체화면</button>
-        </div>
-      </div>
+      <h1 className="sr-only">{title}</h1>
 
       {error && <div className="banner error">{`데이터를 불러오지 못했습니다 — ${error}`}</div>}
       {notice && <div className={`banner ${notice.ok ? "ok" : "error"}`}>{notice.text}</div>}
@@ -336,13 +314,18 @@ export default function GroupDashboard({ scope }: { scope: Scope }) {
               <b>사업장 선택</b>
               <span className="gd-sub">{group?.companyName ?? (unassigned ? "고객사·사업장에 배정되지 않은 설비" : "")}</span>
             </div>
-            <select aria-label="사업장 선택" value={siteKey ?? ""} onChange={(e) => chooseSite(e.target.value)}>
-              {groups.map((g) => (
-                <option key={g.key} value={g.key}>
-                  {g.name}
-                </option>
-              ))}
-            </select>
+            <div className="gd-row">
+              <select aria-label="사업장 선택" value={siteKey ?? ""} onChange={(e) => chooseSite(e.target.value)}>
+                {groups.map((g) => (
+                  <option key={g.key} value={g.key}>
+                    {g.name}
+                  </option>
+                ))}
+              </select>
+              <button className="gd-full" onClick={fullscreen}>
+                전체화면
+              </button>
+            </div>
           </div>
           <div className="gd-tabs" aria-label="변압기 선택">
             {siteUnits.map((u) => (
@@ -367,6 +350,9 @@ export default function GroupDashboard({ scope }: { scope: Scope }) {
               <h2>전국 사업장 현황</h2>
               <span className="gd-sub">권역과 사업장명으로 조회합니다.</span>
             </div>
+            <button className="gd-full" onClick={fullscreen}>
+              전체화면
+            </button>
           </div>
           <div className="gd-toolbar">
             <div className="gd-row">
