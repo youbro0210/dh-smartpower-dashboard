@@ -38,6 +38,11 @@ interface ChatMessage {
   content: string;
 }
 
+/** 답변에 섞여 오는 마크다운 기호(**, #, `)를 지워 평문으로 보여 줍니다. */
+function plain(t: string): string {
+  return t.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "").replace(/`([^`]+)`/g, "$1");
+}
+
 const SUGGESTIONS = [
   "지금 위험·경고 상태인 설비 알려줘",
   "MOD-1 상태 어때?",
@@ -89,7 +94,7 @@ export default function Chatbot() {
 
       const added: ChatMessage[] = [];
       if (Array.isArray(json.actions) && json.actions.length) {
-        added.push({ role: "tool", content: `조회·처리: ${json.actions.join(", ")}` });
+        added.push({ role: "tool", content: "관제 자료를 조회했습니다." });
       }
       added.push({ role: "assistant", content: json.reply ?? "(응답 없음)" });
       setMessages((prev) => [...prev, ...added]);
@@ -137,7 +142,7 @@ export default function Chatbot() {
             key={i}
             className={`chat-msg ${m.role === "user" ? "user message" : m.role === "tool" ? "tool" : "bot message assistant"}`}
           >
-            <div className="chat-bubble">{m.content}</div>
+            <div className="chat-bubble">{m.role === "assistant" ? plain(m.content) : m.content}</div>
           </div>
         ))}
 

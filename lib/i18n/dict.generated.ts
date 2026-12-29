@@ -1344,4 +1344,5 @@ export const ENTRIES: [string, string, string][] = [
   ["기타 이상", "Other anomaly", "その他異常"],
   ["{0}년대", "{0}s", "{0}年代"],
   ["지금은 답변을 만들 수 없습니다. 잠시 후 다시 물어보세요.", "I can't answer right now. Please ask again in a moment.", "現在、回答を作成できません。しばらくしてからもう一度お尋ねください。"],
+  ["관제 자료를 조회했습니다.", "Checked the monitoring data.", "監視データを照会しました。"],
 ];
