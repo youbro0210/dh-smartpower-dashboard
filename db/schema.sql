@@ -697,3 +697,11 @@ UPDATE devices d
    AND (d.bridge_id IS DISTINCT FROM CASE WHEN x.src_type IN ('bridge', 'gateway') THEN x.src_id END
         OR d.link_type IS DISTINCT FROM CASE WHEN x.src_type IN ('bridge', 'gateway') THEN x.src_type ELSE 'direct' END)
    AND (x.src_type NOT IN ('bridge', 'gateway') OR EXISTS (SELECT 1 FROM bridges b WHERE b.bridge_id = x.src_id));
+
+-- ----------------------------------------------------------------------------
+-- 그룹별 이력 조회 (2026-12-29)
+--   made_year      : 변압기 제조 연도
+--   installed_year : 설치 연도 (사고 당시 사용연수 = 사고 연도 - 설치 연도)
+-- ----------------------------------------------------------------------------
+ALTER TABLE devices ADD COLUMN IF NOT EXISTS made_year      integer;
+ALTER TABLE devices ADD COLUMN IF NOT EXISTS installed_year integer;

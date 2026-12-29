@@ -21,6 +21,10 @@ export const NAV: NavGroup[] = [
   // 권한 기준(관제 화면 시안): 고객사 담당자는 자기 사업장의 관제·알림 처리와 이력·보고서까지,
   // 설비 등록 정보와 전문 진단(가스 진단·열화 수명)·전국 관제는 DH 직원만 봅니다.
   {
+    label: "원이",
+    items: [{ href: "/chat", label: "원이 챗봇", icon: "chat" }],
+  },
+  {
     label: "모니터링",
     items: [
       { href: "/", label: "사업장 관제", icon: "home" },

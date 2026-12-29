@@ -4442,3 +4442,135 @@ table.fixed.sc-facts td { height: 42px; padding-top: 4px; padding-bottom: 4px; }
   .sc-measure td { white-space: nowrap; }
   table.fixed td.sc-basis { font-size: var(--fs-xs) !important; }
 }
+
+/* ==========================================================================
+   사업장 관제 · 전국 통합 관제 — 스마트그린 변압기 관제 시안 2판 (2026-12-29)
+   ========================================================================== */
+.gd{--gd-ink:#18313c;--gd-muted:#5d737d;--gd-line:#d7e3e7;--gd-teal:#087c76;--gd-green:#17694c;--gd-greenbg:#e7f4ed;--gd-amber:#895800;--gd-amberbg:#fff2d8;--gd-red:#a4342c;--gd-redbg:#fce9e6;--gd-grey:#60717b;color:var(--gd-ink);font-size:15px;line-height:1.5}
+.gd button,.gd input,.gd select{font:inherit;color:inherit;border:1px solid #c9d8dd;border-radius:9px;background:#fff;padding:8px 12px}
+.gd button{cursor:pointer;font-weight:650}.gd button:hover{border-color:var(--gd-teal)}.gd button:disabled{opacity:.5;cursor:default}
+.gd button:focus-visible,.gd input:focus-visible,.gd select:focus-visible{outline:3px solid #56aaa2;outline-offset:2px}
+.gd button.primary,.gd .gd-actions button.active{background:var(--gd-teal);border-color:var(--gd-teal);color:#fff}
+.gd button.small{font-size:13px;padding:5px 9px}
+.gd h1,.gd h2,.gd h3,.gd p{margin:0}.gd h2{font-size:19px}.gd h3{font-size:16px}
+.gd-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.gd-heading h1{font-size:clamp(24px,3vw,32px);letter-spacing:-1px}.gd-heading p{margin-top:4px;color:var(--gd-muted)}
+.gd-actions,.gd-row,.gd-tabs,.gd-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gd-actions button{background:#204553;color:#fff;border-color:#54747e}
+.gd-head,.gd-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.gd-head{margin-bottom:12px}
+.gd-between{justify-content:space-between}.gd-mt{margin-top:8px}.gd-mb{margin-bottom:9px}
+.gd-sub{display:block;font-size:13px;color:var(--gd-muted)}
+.gd-pill{display:inline-block;border-radius:24px;padding:4px 10px;font-size:13px;font-weight:650;background:#e6edef;color:#45616a;white-space:nowrap}
+.gd-pill.good{background:var(--gd-greenbg);color:var(--gd-green)}.gd-pill.warn{background:var(--gd-amberbg);color:var(--gd-amber)}.gd-pill.bad{background:var(--gd-redbg);color:var(--gd-red)}.gd-pill.unknown{background:#e9eef0;color:var(--gd-grey)}
+.gd-panel,.gd-stat,.gd-device,.gd-metric,.gd-sitecard{background:#fff;border:1px solid var(--gd-line);border-radius:14px}
+.gd-panel{padding:16px;margin-top:13px}
+.gd-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 12px}
+.gd-stat{padding:13px 16px}.gd-stat span{color:var(--gd-muted)}.gd-stat strong{display:block;font-size:28px;letter-spacing:-.5px;margin-top:3px}.gd-stat small{font-size:14px;font-weight:500;margin-left:4px}
+.gd-green{color:var(--gd-green)}.gd-red{color:var(--gd-red)}.gd-amber{color:var(--gd-amber)}
+.gd-scope{padding:13px 16px}.gd-scope .gd-tabs{margin-top:10px}.gd-scope select{min-width:240px}
+.gd-tab{background:#fff;border-color:var(--gd-line);padding:8px 13px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.gd .gd-tab.active{background:var(--gd-teal);border-color:var(--gd-teal);color:#fff}
+.gd-dot{width:8px;height:8px;border-radius:50%;background:#9fb2b8}.gd-dot.good{background:#2f9a6e}.gd-dot.warn{background:#d49a2a}.gd-dot.bad{background:#c54c39}
+.gd-workspace{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:13px;align-items:start}
+.gd-devices{display:grid;gap:12px}.gd-devices.all{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.gd-device{padding:13px;background:#f7fafb}.gd-device .gd-head{margin-bottom:10px}
+.gd-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gd-metric{min-height:170px;padding:11px 13px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.gd-metric.good{border-color:#c6ddcf;color:var(--gd-green)}.gd-metric.warn{border-color:#e4cda3;color:var(--gd-amber)}.gd-metric.bad{border-color:#e3b5af;color:var(--gd-red)}.gd-metric.unknown{border-style:dashed;color:var(--gd-grey)}
+.gd-metricname{font-weight:700;font-size:14px;color:var(--gd-ink)}
+.gd-metricvalue{font-size:25px;font-weight:800;letter-spacing:-.6px;line-height:1.15;margin:3px 0}
+.gd-metriccap{font-size:12px;line-height:1.35;color:var(--gd-muted)}
+.gd-visual{height:74px;display:flex;align-items:center;justify-content:center;position:relative}
+.gd-gasviz svg{display:block;width:min(100%,150px);height:72px;overflow:visible}
+.gd-gasviz .molecule{transform-origin:center;animation:gd-float 3.8s ease-in-out infinite}
+.gd-gasviz .ring{transform-origin:center;animation:gd-quiet 3s ease-out infinite}
+.gd-metric.bad .gd-gasviz .ring{animation:gd-alarm 1.5s ease-out infinite}.gd-metric.bad .gd-gasviz .molecule{animation:gd-float 1.8s ease-in-out infinite}
+.gd-gasviz .trace{stroke-dasharray:4 6;animation:gd-trace 2.5s linear infinite}
+.gd-metric.unknown .gd-visual *{animation:none!important}
+.gd-gauge{height:17px;border-radius:20px;background:#c6d8d7;width:100%;position:relative;margin:12px 0 4px}
+.gd-gaugefill{height:100%;border-radius:20px;width:var(--level);background:linear-gradient(90deg,#4eaa98,#188278);transform-origin:left;animation:gd-fillGauge .8s ease-out both}
+.gd-metric.bad .gd-gaugefill,.gd-metric.warn .gd-gaugefill{background:linear-gradient(90deg,#e4a743,#c54c39)}
+.gd-threshold{position:absolute;top:-5px;bottom:-5px;width:2px;background:#954930}
+.gd-gaugelabel{display:flex;justify-content:space-between;font-size:11px;color:var(--gd-muted)}
+.gd-oilviz{gap:18px}
+.gd-tank{width:38px;height:65px;border:2px solid #58747c;border-radius:7px;position:relative;overflow:hidden;background:#ffffff80}
+.gd-oilfill{position:absolute;bottom:0;width:100%;height:var(--level);background:#64ad97;transform-origin:bottom;animation:gd-fillOil .8s ease-out both}
+.gd-oilfill:before{content:"";position:absolute;top:-7px;left:-35%;width:170%;height:13px;border-radius:45%;background:#a4d1b6;animation:gd-wave 3s ease-in-out infinite}
+.gd-metric.warn .gd-oilfill{background:#d4a44b}.gd-metric.warn .gd-oilfill:before{background:#edd399}
+.gd-oilscale{font-size:12px;line-height:1.8;color:#52686e}.gd-oilscale b{color:var(--gd-ink)}
+.gd-comms{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--gd-line);border-radius:10px;margin-top:9px;padding:10px 12px}
+.gd-path{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gd-muted);flex-wrap:wrap}
+.gd-packet{width:28px;height:3px;background:#b8d7d4;position:relative;border-radius:4px;overflow:hidden;display:inline-block}
+.gd-packet:after{content:"";position:absolute;width:9px;height:3px;left:0;background:var(--gd-teal);animation:gd-packet 1.5s linear infinite}
+.gd-alarm{padding:11px 0;border-top:1px solid var(--gd-line)}.gd-alarm:first-child{border-top:0}.gd-alarm h3{font-size:15px}
+.gd-empty{padding:17px 8px;text-align:center;color:var(--gd-muted)}
+.gd-sitegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px;margin-top:12px}
+.gd-sitecard{padding:12px}.gd-sitecard p{color:var(--gd-muted);font-size:13px;margin:5px 0}.gd-sitecard h3{font-size:16px}
+.gd-pager{justify-content:flex-start;margin-top:10px}
+.gd-groupfilters{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:10px;margin:12px 0}
+.gd-field label{display:block;color:var(--gd-muted);font-size:13px;margin-bottom:4px}.gd-field input,.gd-field select{width:100%}
+.gd-buckets{display:flex;gap:7px;overflow:auto;padding:3px 0 9px}
+.gd .gd-bucket{min-width:120px;text-align:left;padding:9px 11px;background:#f7fafb;border-color:var(--gd-line)}
+.gd .gd-bucket.active{border-color:var(--gd-teal);background:#e2f1ef;color:#075f59}
+.gd-bucket span{display:block;font-size:13px;white-space:nowrap}.gd-bucket b{display:block;font-size:20px;margin-top:2px}
+.gd-tablewrap{overflow:auto;border:1px solid var(--gd-line);border-radius:10px}
+.gd-tablewrap table{width:100%;border-collapse:collapse;min-width:760px;background:#fff}
+.gd-tablewrap th,.gd-tablewrap td{text-align:left;padding:9px 10px;border-bottom:1px solid #e5edef;vertical-align:middle}
+.gd-tablewrap th{background:#f3f7f8;color:#526971;font-size:13px;white-space:nowrap}
+.gd-tablewrap .gd-no{width:56px;text-align:center}
+@keyframes gd-float{50%{transform:translateY(-4px)}}
+@keyframes gd-quiet{0%,100%{opacity:.25;transform:scale(.97)}50%{opacity:.5;transform:scale(1.02)}}
+@keyframes gd-alarm{0%{opacity:.8;transform:scale(.85)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes gd-trace{to{stroke-dashoffset:-20}}
+@keyframes gd-wave{50%{transform:translateX(12%) rotate(5deg)}}
+@keyframes gd-packet{from{transform:translateX(-9px)}to{transform:translateX(30px)}}
+@keyframes gd-fillGauge{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes gd-fillOil{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(max-width:1100px){.gd-workspace{grid-template-columns:1fr}.gd-stats{grid-template-columns:repeat(3,1fr)}.gd-groupfilters{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gd-stats{grid-template-columns:repeat(2,1fr)}.gd-panel{padding:11px}.gd-metric{padding:9px;min-height:150px}.gd-metricvalue{font-size:21px}.gd-metrics{gap:6px}.gd-scope select{min-width:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.gd *,.gd *:before,.gd *:after{animation:none!important;transition:none!important}}
+
+/* 원이 챗봇 (SYU ONE 3D 원이, 2026-12-29) */
+.chat-fab{height:auto;padding:6px 16px 6px 8px;gap:8px;border-radius:30px;font-size:15px}
+.chat-fab-won{position:relative;display:inline-block;width:44px;height:44px;flex:none}
+.chat-fab-won>img{width:44px;height:44px}
+.chat-fab-won .won3d{font-size:44px;left:0;top:0}
+.chat-panel.dchat .chat-head h2{font-size:15px}
+.chat-panel.dchat .chat-body{position:relative}
+.chat-welcome{text-align:center;padding:10px 0 14px}
+.chat-welcome p{margin:6px 0 0;color:var(--text-sub);font-size:15px}
+.chat-panel.dchat .chat-msg.assistant{position:relative;padding-left:58px;min-height:56px}
+.chat-panel.dchat .chat-msg.assistant > .won3d{font-size:46px;left:2px;top:0}
+.chat-panel.dchat .chat-msg.assistant:has(> .won3d.won-gl){min-height:70px}
+.chat-panel.dchat .chat-bubble{font-size:15px}
+.chat-panel.dchat{width:420px;height:600px}
+.chat-panel.dchat.large{width:580px;height:80vh}
+.chat-welcome .won3d.won-big{font-size:78px;margin:34px auto 8px}
+.chat-welcome .won-say{font-size:14px}
+@media (max-width: 720px){
+  .chat-fab{top:auto;bottom:14px;right:12px;height:56px;width:56px;padding:6px;border-radius:50%;background:var(--primary);border-color:var(--primary);box-shadow:0 2px 8px rgba(16,24,40,.25);justify-content:center}
+  .chat-fab-label{display:none}
+  .chat-panel.dchat,.chat-panel.dchat.large{left:8px;right:8px;width:auto;bottom:8px;height:78vh}
+}
+/* 원이 챗봇 화면(왼쪽 메뉴) */
+.chat-page{display:flex;flex-direction:column;height:calc(100vh - 190px);min-height:520px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-top:12px}
+.chat-page .chat-head h2{font-size:16px}
+.chat-page .chat-body{position:relative;padding:16px 20px}
+.chat-page .chat-welcome .won3d.won-big{font-size:104px;margin:110px auto 66px}
+.chat-page .chat-welcome p{font-size:16px}
+.chat-page .chat-suggest{max-width:560px;margin-left:auto;margin-right:auto;height:38px;font-size:15px}
+.chat-page .chat-msg.assistant{position:relative;padding-left:62px;min-height:58px}
+.chat-page .chat-msg.assistant > .won3d{font-size:48px;left:2px;top:0}
+.chat-page .chat-bubble{font-size:15px;max-width:76%}
+.chat-page .chat-foot input{height:40px;font-size:15px}
+@media (max-width:720px){.chat-page{height:calc(100vh - 150px)}.chat-page .chat-body{padding:12px}}
+/* 그룹별 이력 표: 실선 표, 열 구분선, 코드·일자·상태 가운데 (2026-12-29) */
+.gd-tablewrap table{table-layout:fixed}
+.gd-tablewrap th,.gd-tablewrap td{padding:8px 12px;border-right:1px solid #e5edef;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.gd-tablewrap th:last-child,.gd-tablewrap td:last-child{border-right:0}
+.gd-tablewrap tbody tr:last-child td{border-bottom:0}
+.gd-tablewrap th{height:40px;border-bottom:1px solid #cfdcdf}
+.gd-tablewrap td{height:52px}
+.gd-tablewrap .gd-c{text-align:center}
+.gd-tablewrap .gd-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gd-tablewrap tbody tr:hover td{background:#f7fafb}

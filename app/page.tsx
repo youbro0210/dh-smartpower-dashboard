@@ -1,8 +1,8 @@
 "use client";
 
-import SiteControl from "@/components/site/SiteControl";
+import GroupDashboard from "@/components/site/GroupDashboard";
 
 /** 홈 = 사업장 관제 */
 export default function DashboardPage() {
-  return <SiteControl />;
+  return <GroupDashboard scope="local" />;
 }

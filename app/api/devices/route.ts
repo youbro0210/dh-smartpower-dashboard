@@ -37,7 +37,7 @@ export async function GET() {
       `SELECT d.device_id, d.name, d.building, d.capacity, d.bridge_id, d.slave_addr, d.sort_order,
               d.link_type, d.online, d.last_seen_at, d.fw_version, d.interval_sec,
               d.company_id, c.name AS company_name,
-              d.site_id, s.name AS site_name, s.region, d.model, d.place, d.temp_limit,
+              d.site_id, s.name AS site_name, s.region, d.model, d.place, d.temp_limit, d.made_year, d.installed_year,
               (SELECT max(k.acked_at) FROM device_commands k
                 WHERE k.command = 'led_clear' AND k.status = 'acked'
                   AND (k.device_id = d.device_id
@@ -243,6 +243,14 @@ export async function PATCH(request: Request) {
     set("model", body.model);
   }
   if (body && "place" in body) set("place", String(body.place ?? "").trim().slice(0, 100));
+  for (const key of ["made_year", "installed_year"] as const) {
+    if (!body || !(key in body)) continue;
+    const y = body[key] === null || body[key] === "" ? null : Number(body[key]);
+    if (y !== null && (!Number.isInteger(y) || y < 1950 || y > 2100)) {
+      return NextResponse.json({ error: "연도는 1950~2100 사이 숫자로 입력하세요." }, { status: 400 });
+    }
+    set(key, y);
+  }
   let tempLimit: number | null | undefined;
   if (body && "temp_limit" in body) {
     tempLimit = body.temp_limit === null || body.temp_limit === "" ? null : Number(body.temp_limit);

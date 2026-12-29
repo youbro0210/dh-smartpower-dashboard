@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="원">
+  <defs>
+    <!-- 공 모양 몸: 왼쪽 위에서 빛이 드는 구 -->
+    <radialGradient id="body" cx="0.36" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#6FA8FF"/>
+      <stop offset="0.45" stop-color="#2F7BF6"/>
+      <stop offset="0.85" stop-color="#1747B5"/>
+      <stop offset="1" stop-color="#10357F"/>
+    </radialGradient>
+    <!-- 얼굴: 살짝 볼록한 흰 원 -->
+    <radialGradient id="face" cx="0.4" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.7" stop-color="#F1F6FF"/>
+      <stop offset="1" stop-color="#C9DBFA"/>
+    </radialGradient>
+    <linearGradient id="phone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3EEFF"/>
+      <stop offset="1" stop-color="#9DBDF2"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.6"/>
+      <feOffset dy="1.6"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="48" cy="48" r="47" fill="url(#body)"/>
+  <!-- 가장자리 반사광 -->
+  <path d="M14 66a40 40 0 0 0 68 0" fill="none" stroke="#7FB0FF" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <g filter="url(#soft)">
+    <circle cx="48" cy="50" r="27" fill="url(#face)"/>
+    <path d="M19 49a29 29 0 0 1 58 0" fill="none" stroke="url(#phone)" stroke-width="6" stroke-linecap="round"/>
+    <rect x="13" y="44" width="10" height="19" rx="5" fill="url(#phone)"/>
+    <rect x="73" y="44" width="10" height="19" rx="5" fill="url(#phone)"/>
+    <path d="M78 62c0 9-7 13-17 13" fill="none" stroke="url(#phone)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="60" cy="75" r="4" fill="url(#phone)"/>
+  </g>
+  <g class="eyes">
+    <circle cx="38.5" cy="47" r="4.2" fill="#17366F"/>
+    <circle cx="57.5" cy="47" r="4.2" fill="#17366F"/>
+    <circle cx="39.8" cy="45.6" r="1.3" fill="#FFFFFF"/>
+    <circle cx="58.8" cy="45.6" r="1.3" fill="#FFFFFF"/>
+  </g>
+  <path d="M38 58c3 5.5 17 5.5 20 0" fill="none" stroke="#17366F" stroke-width="4" stroke-linecap="round"/>
+  <!-- 볼 홍조 -->
+  <ellipse cx="33" cy="56" rx="3.6" ry="2.2" fill="#FF9DB0" opacity="0.45"/>
+  <ellipse cx="63" cy="56" rx="3.6" ry="2.2" fill="#FF9DB0" opacity="0.45"/>
+  <!-- 위쪽 하이라이트 -->
+  <ellipse cx="31" cy="20" rx="15" ry="8" fill="url(#shine)" transform="rotate(-28 31 20)"/>
+</svg>

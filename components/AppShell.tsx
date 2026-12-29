@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useSession } from "@/lib/useSession";
 import { NAV, labelFor } from "@/lib/nav";
 import NavIcon from "./NavIcon";
-import Chatbot from "./Chatbot";
 import LangSwitch from "./LangSwitch";
 import { isAdminScreen } from "@/lib/cs/catalog";
 
@@ -315,7 +314,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       <main className="main">{children}</main>
 
-      <Chatbot />
     </>
   );
 }

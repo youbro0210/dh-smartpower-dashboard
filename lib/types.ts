@@ -59,6 +59,9 @@ export interface DeviceRegistry {
   place?: string;
   /** 설비별 절연유 온도 경고 기준(℃). 없으면 공통 기준 */
   temp_limit?: number | null;
+  /** 제조 연도 · 설치 연도 (그룹별 이력 조회) */
+  made_year?: number | null;
+  installed_year?: number | null;
   /** 마지막으로 LED 해제 명령이 응답 완료된 시각 */
   led_cleared_at?: string | null;
   /** 실제로 값을 보낸 적이 있는 장비 (수신 기록 기준) */

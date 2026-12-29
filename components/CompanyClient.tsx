@@ -374,6 +374,8 @@ export default function CompanyClient({ canEdit }: { canEdit: boolean }) {
                               <col style={{ width: 200 }} />
                               <col style={{ width: 90 }} />
                               <col style={{ width: 170 }} />
+                              <col style={{ width: 96 }} />
+                              <col style={{ width: 96 }} />
                               <col style={{ width: 110 }} />
                               <col style={{ width: 80 }} />
                               {canEdit && <col style={{ width: 90 }} />}
@@ -384,6 +386,8 @@ export default function CompanyClient({ canEdit }: { canEdit: boolean }) {
                                 <th>사업장</th>
                                 <th>형식</th>
                                 <th>설치 장소</th>
+                                <th>제조 연도</th>
+                                <th>설치 연도</th>
                                 <th>용량</th>
                                 <th>상태</th>
                                 {canEdit && <th>배정 해제</th>}
@@ -392,7 +396,7 @@ export default function CompanyClient({ canEdit }: { canEdit: boolean }) {
                             <tbody>
                               {mine.length === 0 && (
                                 <tr>
-                                  <td className="empty" colSpan={canEdit ? 7 : 6}>조회된 데이터가 없습니다.</td>
+                                  <td className="empty" colSpan={canEdit ? 9 : 8}>조회된 데이터가 없습니다.</td>
                                 </tr>
                               )}
                               {mine.map((d) => (
@@ -447,6 +451,42 @@ export default function CompanyClient({ canEdit }: { canEdit: boolean }) {
                                       />
                                     ) : (
                                       d.place || d.building || "-"
+                                    )}
+                                  </td>
+                                  <td className="center">
+                                    {canEdit ? (
+                                      <input
+                                        className="field"
+                                        aria-label="제조 연도"
+                                        inputMode="numeric"
+                                        maxLength={4}
+                                        defaultValue={d.made_year ?? ""}
+                                        placeholder="예: 2018"
+                                        onBlur={(e) => {
+                                          const v = e.target.value.trim();
+                                          if (v !== String(d.made_year ?? "")) void patchDevice(d.device_id, { made_year: v || null });
+                                        }}
+                                      />
+                                    ) : (
+                                      d.made_year ?? "-"
+                                    )}
+                                  </td>
+                                  <td className="center">
+                                    {canEdit ? (
+                                      <input
+                                        className="field"
+                                        aria-label="설치 연도"
+                                        inputMode="numeric"
+                                        maxLength={4}
+                                        defaultValue={d.installed_year ?? ""}
+                                        placeholder="예: 2018"
+                                        onBlur={(e) => {
+                                          const v = e.target.value.trim();
+                                          if (v !== String(d.installed_year ?? "")) void patchDevice(d.device_id, { installed_year: v || null });
+                                        }}
+                                      />
+                                    ) : (
+                                      d.installed_year ?? "-"
                                     )}
                                   </td>
                                   <td>{d.capacity}</td>

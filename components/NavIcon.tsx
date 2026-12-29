@@ -26,9 +26,17 @@ export type IconName =
   | "request"
   | "check"
   | "building"
-  | "download";
+  | "download"
+  | "chat";
 
 const PATHS: Record<IconName, JSX.Element> = {
+  // 원이 챗봇 (말풍선)
+  chat: (
+    <>
+      <path d="M4 5h16v11H9l-5 4z" />
+      <path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" />
+    </>
+  ),
   // 앱 다운로드 (휴대폰 + 아래 화살표)
   download: (
     <>
