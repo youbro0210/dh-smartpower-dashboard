@@ -1343,4 +1343,5 @@ export const ENTRIES: [string, string, string][] = [
   ["유면 이상", "Oil level anomaly", "油面異常"],
   ["기타 이상", "Other anomaly", "その他異常"],
   ["{0}년대", "{0}s", "{0}年代"],
+  ["지금은 답변을 만들 수 없습니다. 잠시 후 다시 물어보세요.", "I can't answer right now. Please ask again in a moment.", "現在、回答を作成できません。しばらくしてからもう一度お尋ねください。"],
 ];

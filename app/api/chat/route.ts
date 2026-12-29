@@ -15,7 +15,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const API_URL = "https://api.anthropic.com/v1/messages";
-const MODEL = process.env.CLAUDE_MODEL ?? "claude-sonnet-4-5";
+const MODEL = process.env.CLAUDE_MODEL?.trim() || "claude-sonnet-5-5";
 const MAX_TURNS = 5;
 
 const SYSTEM_PROMPT = `당신은 DH 스마트파워의 변압기 통합 모니터링 시스템에 내장된 사내 도우미입니다.
@@ -304,9 +304,10 @@ export async function POST(request: Request) {
       });
 
       if (!res.ok) {
-        const detail = await res.text();
+        // 자세한 응답은 서버 기록에만 남기고, 화면에는 짧은 안내만 보냅니다(고객 화면에 원문 오류를 띄우지 않음).
+        console.error("[chat] Claude API", res.status, (await res.text()).slice(0, 500));
         return NextResponse.json(
-          { error: `Claude API 오류 (${res.status}): ${detail.slice(0, 300)}` },
+          { error: "지금은 답변을 만들 수 없습니다. 잠시 후 다시 물어보세요." },
           { status: 502 }
         );
       }
